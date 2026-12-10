@@ -30,7 +30,7 @@ EBiddyaPro-এর মতো একটি সম্পূর্ণ **SaaS** স�
 ## cPanel-এ ইনস্টল (Terminal ছাড়া)
 
 ### ১. ফাইল আপলোড
-1. GitHub Release / ডেলিভারি থেকে **`edusoft-pro-deploy.zip`** নামান (এতে `vendor` ও build করা asset আছে)।
+1. ডেলিভারি করা **`edusoft-pro-deploy.zip`** নামান (এতে `vendor` ও build করা asset আছে)।
 2. cPanel → **File Manager** → `public_html` (অথবা সাবডোমেইনের ফোল্ডার) এ ZIP আপলোড করে **Extract** করুন।
    - সবকিছু `public_html`-এর ভিতরে থাকবে (`app`, `public`, `vendor` ... )। রুটের `.htaccess` সব রিকোয়েস্ট `public` ফোল্ডারে পাঠিয়ে দেয় এবং `.env`, `vendor`, `storage` বাইরে থেকে লুকিয়ে রাখে।
    - চাইলে সাবডোমেইনের Document Root সরাসরি `.../public` ফোল্ডারে সেট করতে পারেন (আরও ভালো)।
@@ -103,3 +103,6 @@ php artisan test                # ফিচার টেস্ট
 - সাধারণ CRUD মডিউলগুলো: `app/Support/Resources.php` (একটি জেনেরিক কন্ট্রোলার সব লিস্ট/ফর্ম/এক্সপোর্ট চালায়)
 - মেনু ও পারমিশন: `app/Support/Menu.php`, `app/Support/Perm.php`
 - বাংলা অনুবাদ: `lang/bn.json`
+
+## স্ক্রিনশট
+`docs/screenshots/` ফোল্ডারে ড্যাশবোর্ড, শিক্ষার্থী তালিকা, ফি আদায়, রসিদ, মার্কশিট, আইডি কার্ড, সার্টিফিকেট, পাবলিক ওয়েবসাইট, মোবাইল ভিউ ও সব প্যানেলের স্ক্রিনশট আছে।
