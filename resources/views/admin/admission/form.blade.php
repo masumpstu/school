@@ -9,7 +9,7 @@
     $gv = fn ($k) => old($k, $g?->{$k} ?? ($p?->{$k} ?? null));
     $csData = $classSubjects->map(fn ($c) => ['class' => $c->school_class_id, 'group' => $c->study_group_id, 'subject' => $c->subject_id, 'type' => $c->subject_type, 'name' => $c->subject?->name])->values();
 @endphp
-<form method="POST" enctype="multipart/form-data" action="{{ $student ? t_url('admission/'.$student->id) : t_url('admission') }}"
+<form method="POST" enctype="multipart/form-data" action="{{ $student ? t_url('admission/'.$student->id) : t_url('admission/store') }}"
       x-data="{
         mode: '{{ old('parent_mode', $student ? 'new' : 'new') }}',
         cls: '{{ $ev('school_class_id') }}', grp: '{{ $ev('study_group_id') }}',

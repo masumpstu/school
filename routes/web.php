@@ -123,7 +123,7 @@ Route::prefix('school/{slug}')->middleware('tenant')->group(function () {
 
             Route::controller(A\AdmissionController::class)->prefix('admission')->group(function () {
                 Route::get('/create', 'create')->middleware('perm:admission,create');
-                Route::post('/', 'store')->middleware('perm:admission,create');
+                Route::post('/store', 'store')->middleware('perm:admission,create');
                 Route::get('/{id}/edit', 'edit')->whereNumber('id')->middleware('perm:students,edit');
                 Route::put('/{id}', 'update')->whereNumber('id')->middleware('perm:students,edit');
                 Route::get('/guardians', 'guardians')->middleware('perm:admission');

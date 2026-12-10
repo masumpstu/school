@@ -9,9 +9,13 @@ class Tenant
 {
     protected ?Institute $institute = null;
 
+    /** Per-request memo (cleared whenever the tenant changes). */
+    public array $memo = [];
+
     public function set(?Institute $institute): void
     {
         $this->institute = $institute;
+        $this->memo = [];
     }
 
     public function get(): ?Institute

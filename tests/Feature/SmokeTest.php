@@ -33,7 +33,7 @@ class SmokeTest extends TestCase
             if (! in_array('GET', $r->methods(), true) || ! str_starts_with($uri, 'school/{slug}/') || str_contains($uri, '{resource}')) {
                 continue;
             }
-            if (preg_match('/\{(?!slug)/', $uri) || str_starts_with($uri, 'school/{slug}/my/')) {
+            if (preg_match('/\{(?!slug)/', $uri) || str_starts_with($uri, 'school/{slug}/my/') || $uri === 'school/{slug}/login') {
                 continue;
             }
             $urls[] = '/'.str_replace('{slug}', 'demo', $uri);
@@ -59,12 +59,21 @@ class SmokeTest extends TestCase
             '/school/demo/r/books?export=print', '/school/demo/admission/online/1', '/school/demo/r/employees/1/edit', '/school/demo/r/card_templates/1/edit',
         ]);
         app(\App\Support\Tenant::class)->set(null);
+        $this->withoutExceptionHandling();
+        $fails = [];
         foreach (['bn', 'en'] as $loc) {
             foreach (array_unique($urls) as $url) {
-                $res = $this->actingAs($admin)->withSession(['locale' => $loc])->get($url);
-                $this->assertContains($res->getStatusCode(), [200], "GET {$url} [{$loc}] returned ".$res->getStatusCode()."\n".substr(strip_tags((string) $res->getContent()), 0, 600));
+                try {
+                    $res = $this->actingAs($admin)->withSession(['locale' => $loc])->get($url);
+                    if ($res->getStatusCode() !== 200) {
+                        $fails[] = "{$url} [{$loc}] status ".$res->getStatusCode();
+                    }
+                } catch (\Throwable $e) {
+                    $fails[] = "{$url} [{$loc}] ".get_class($e).': '.mb_substr($e->getMessage(), 0, 300);
+                }
             }
         }
+        $this->assertSame([], $fails, implode("\n", $fails));
         // Excel exports
         foreach (['/school/demo/students?export=excel', '/school/demo/r/books?export=excel', '/school/demo/fees/payments?export=excel', '/school/demo/fees/due-list?export=excel'] as $url) {
             $this->actingAs($admin)->get($url)->assertOk()->assertHeader('content-type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');

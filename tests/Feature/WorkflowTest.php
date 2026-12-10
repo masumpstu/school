@@ -25,7 +25,7 @@ class WorkflowTest extends TestCase
         $class = \App\Models\SchoolClass::first();
         $session = current_session();
         app(\App\Support\Tenant::class)->set(null);
-        $res = $this->actingAs($admin)->post('/school/demo/admission', [
+        $res = $this->actingAs($admin)->post('/school/demo/admission/store', [
             'sid' => '20269999', 'academic_session_id' => $session->id, 'school_class_id' => $class->id, 'roll' => '99', 'enrollment_status' => 'regular',
             'name' => 'Test Student', 'name_bn' => 'টেস্ট', 'gender' => 'male', 'status' => 'active', 'parent_mode' => 'new',
             'father_name' => 'Test Father', 'father_phone' => '01555555555', 'mother_name' => 'Test Mother', 'admission_fee' => 1500,
@@ -42,7 +42,7 @@ class WorkflowTest extends TestCase
         $this->assertNotNull($s->photo);
         // sibling with existing parent
         app(\App\Support\Tenant::class)->set(null);
-        $this->actingAs($admin)->post('/school/demo/admission', [
+        $this->actingAs($admin)->post('/school/demo/admission/store', [
             'sid' => '20269998', 'academic_session_id' => $session->id, 'school_class_id' => $class->id, 'enrollment_status' => 'regular',
             'name' => 'Sibling', 'status' => 'active', 'parent_mode' => 'existing', 'guardian_id' => $s->guardian_id,
         ])->assertRedirect();

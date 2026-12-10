@@ -11,6 +11,20 @@ abstract class TenantModel extends Model
 
     protected $guarded = ['id', 'institute_id'];
 
+    /**
+     * Eloquent caches guardable columns per class; Record serves many tables, so the cache would
+     * silently drop attributes. Only id / institute_id are protected, everything else is validated input.
+     */
+    protected function isGuardableColumn($key)
+    {
+        return true;
+    }
+
+    public function branch()
+    {
+        return $this->belongsTo(Branch::class, 'branch_id');
+    }
+
     public function getCasts()
     {
         $casts = parent::getCasts();

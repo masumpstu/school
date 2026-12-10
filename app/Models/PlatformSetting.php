@@ -10,17 +10,24 @@ class PlatformSetting extends Model
 
     public static function get(string $key, $default = null)
     {
-        static $cache = null;
         try {
-            $cache ??= static::query()->pluck('value', 'key')->all();
+            static::$cache ??= static::query()->pluck('value', 'key')->all();
         } catch (\Throwable $e) {
             return $default;
         }
-        return $cache[$key] ?? $default;
+        return static::$cache[$key] ?? $default;
+    }
+
+    protected static ?array $cache = null;
+
+    public static function flush(): void
+    {
+        static::$cache = null;
     }
 
     public static function put(string $key, $value): void
     {
         static::updateOrCreate(['key' => $key], ['value' => $value]);
+        static::$cache = null;
     }
 }

@@ -13,11 +13,10 @@ use App\Models\MarkDistribution;
 /** Bangladesh GPA-5 grading: subject grade from percentage, GPA with 4th subject bonus (point above 2). */
 class Results
 {
-    protected static array $grades = [];
-
     public static function grades()
     {
-        return static::$grades[tid()] ??= Grade::orderByDesc('min_mark')->get();
+        $t = app(\App\Support\Tenant::class);
+        return $t->memo['grades'] ??= Grade::orderByDesc('min_mark')->get();
     }
 
     public static function gradeFor(float $percent): array

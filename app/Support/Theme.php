@@ -28,15 +28,16 @@ class Theme
     {
         $s ??= tenant()?->setting('theme', []) ?? [];
         $d = self::PRESETS['Ocean Blue'];
+        $hex = fn ($k) => isset($s[$k]) && preg_match('/^#[0-9a-fA-F]{6}$/', (string) $s[$k]) ? $s[$k] : $d[$k];
+        $size = (int) ($s['font_size'] ?? 15);
+        $radius = $s['radius'] ?? 'md';
+        $font = $s['font'] ?? 'Hind Siliguri';
         return [
-            'primary' => $s['primary'] ?? $d['primary'],
-            'secondary' => $s['secondary'] ?? $d['secondary'],
-            'sidebar' => $s['sidebar'] ?? $d['sidebar'],
-            'sidebar_text' => $s['sidebar_text'] ?? $d['sidebar_text'],
-            'page' => $s['page'] ?? $d['page'],
-            'font' => array_key_exists($s['font'] ?? '', self::FONTS) ? $s['font'] : 'Hind Siliguri',
-            'font_size' => in_array((int) ($s['font_size'] ?? 15), [13, 14, 15, 16, 17, 18], true) ? (int) $s['font_size'] : 15,
-            'radius' => in_array($s['radius'] ?? 'md', ['none', 'sm', 'md', 'lg', 'xl'], true) ? $s['radius'] : 'md',
+            'primary' => $hex('primary'), 'secondary' => $hex('secondary'), 'sidebar' => $hex('sidebar'),
+            'sidebar_text' => $hex('sidebar_text'), 'page' => $hex('page'),
+            'font' => array_key_exists($font, self::FONTS) ? $font : 'Hind Siliguri',
+            'font_size' => in_array($size, [13, 14, 15, 16, 17, 18], true) ? $size : 15,
+            'radius' => in_array($radius, ['none', 'sm', 'md', 'lg', 'xl'], true) ? $radius : 'md',
         ];
     }
 

@@ -110,13 +110,12 @@ if (! function_exists('month_label')) {
 if (! function_exists('current_session')) {
     function current_session(): ?\App\Models\AcademicSession
     {
-        static $cache = [];
-        $key = tid();
-        if (! array_key_exists($key, $cache)) {
-            $cache[$key] = \App\Models\AcademicSession::where('is_current', true)->first()
+        $t = app(\App\Support\Tenant::class);
+        if (! array_key_exists('session', $t->memo)) {
+            $t->memo['session'] = \App\Models\AcademicSession::where('is_current', true)->first()
                 ?? \App\Models\AcademicSession::latest('id')->first();
         }
-        return $cache[$key];
+        return $t->memo['session'];
     }
 }
 
