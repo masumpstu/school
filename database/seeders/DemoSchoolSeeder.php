@@ -180,7 +180,7 @@ class DemoSchoolSeeder extends Seeder
                     'sid' => date('Y').str_pad((string) $n, 4, '0', STR_PAD_LEFT), 'guardian_id' => $g->id,
                     'name' => $first[$fi].' '.$last[$li], 'name_bn' => $firstBn[$fi].' '.$lastBn[$li], 'phone' => $n % 3 === 0 ? '0161'.str_pad((string) (4000000 + $n), 7, '0', STR_PAD_LEFT) : null,
                     'birth_reg_no' => '2012'.str_pad((string) (1000000000000 + $n * 7919), 13, '0', STR_PAD_LEFT),
-                    'dob' => Carbon::create(2020 - $c['class']->numeric_name - 6, (($n * 5) % 12) + 1, (($n * 11) % 27) + 1)->toDateString(),
+                    'dob' => Carbon::create((int) date('Y') - $c['class']->numeric_name - 6, (($n * 5) % 12) + 1, (($n * 11) % 27) + 1)->toDateString(),
                     'gender' => $female ? 'female' : 'male', 'blood_group' => ['A+', 'B+', 'O+', 'AB+', 'O-', 'B-'][$n % 6], 'religion' => $n % 9 === 0 ? 'hinduism' : 'islam',
                     'present_address' => $g->address, 'permanent_address' => ['Cumilla', 'Barishal', 'Rangpur', 'Khulna', 'Sylhet'][$n % 5],
                     'admission_date' => $session->start_date, 'monthly_fee' => 0, 'status' => 'active',

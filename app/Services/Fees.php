@@ -29,7 +29,7 @@ class Fees
             if ($enr && $enr->fee_start_month && $enr->fee_start_month > $month) {
                 continue;
             }
-            if (FeeInvoice::where('student_id', $s->id)->where('month', $month)->where('title', __('Monthly Fees').' - '.month_label($month))->exists()) {
+            if (FeeInvoice::where('student_id', $s->id)->where('month', $month)->whereHas('items', fn ($q) => $q->whereIn('fee_type_id', $feeTypeIds))->exists()) {
                 continue;
             }
             $items = [];

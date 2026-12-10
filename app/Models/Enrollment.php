@@ -4,6 +4,8 @@ namespace App\Models;
 
 class Enrollment extends TenantModel
 {
+    protected $table = 'enrollments';
+
     public function student() { return $this->belongsTo(Student::class); }
     public function branch() { return $this->belongsTo(Branch::class); }
     public function academicSession() { return $this->belongsTo(AcademicSession::class); }

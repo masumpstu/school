@@ -4,6 +4,8 @@ namespace App\Models;
 
 class Student extends TenantModel
 {
+    protected $table = 'students';
+
     public function guardian() { return $this->belongsTo(Guardian::class); }
     public function user() { return $this->belongsTo(User::class); }
     public function enrollments() { return $this->hasMany(Enrollment::class); }
@@ -13,7 +15,7 @@ class Student extends TenantModel
 
     public function enrollment()
     {
-        return $this->hasOne(Enrollment::class)->where('is_primary', true)->latestOfMany();
+        return $this->hasOne(Enrollment::class)->where('is_primary', true)->orderByDesc('id');
     }
 
     public function photoUrl(): string

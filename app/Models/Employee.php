@@ -4,6 +4,8 @@ namespace App\Models;
 
 class Employee extends TenantModel
 {
+    protected $table = 'employees';
+
     public function user() { return $this->belongsTo(User::class); }
     public function branch() { return $this->belongsTo(Branch::class); }
     public function department() { return $this->belongsTo(Department::class); }

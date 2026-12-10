@@ -4,6 +4,8 @@ namespace App\Models;
 
 class Guardian extends TenantModel
 {
+    protected $table = 'guardians';
+
     public function students() { return $this->hasMany(Student::class); }
     public function user() { return $this->belongsTo(User::class); }
 

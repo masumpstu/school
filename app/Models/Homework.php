@@ -4,6 +4,8 @@ namespace App\Models;
 
 class Homework extends TenantModel
 {
+    protected $table = 'homeworks';
+
     public function academicSession() { return $this->belongsTo(AcademicSession::class, 'academic_session_id'); }
     public function schoolClass() { return $this->belongsTo(SchoolClass::class, 'school_class_id'); }
     public function section() { return $this->belongsTo(Section::class, 'section_id'); }

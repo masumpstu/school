@@ -4,6 +4,8 @@ namespace App\Models;
 
 class Mark extends TenantModel
 {
+    protected $table = 'marks';
+
     protected $casts = ['components' => 'array'];
 
     public function student() { return $this->belongsTo(Student::class); }

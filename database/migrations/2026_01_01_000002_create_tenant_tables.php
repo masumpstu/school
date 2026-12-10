@@ -22,7 +22,7 @@ return new class extends Migration
                         'd' => $t->decimal($c['name'], 12, 2),
                         'dt' => $t->date($c['name']),
                         'tm' => $t->time($c['name']),
-                        'ts' => $t->timestamp($c['name']),
+                        'ts' => $t->dateTime($c['name']),
                         'b' => $t->boolean($c['name']),
                         'fk' => $t->unsignedBigInteger($c['name']),
                     };

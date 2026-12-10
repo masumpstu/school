@@ -74,7 +74,6 @@ Route::prefix('school/{slug}')->middleware('tenant')->group(function () {
         Route::post('/subscription', [A\SettingController::class, 'renew'])->middleware('role:admin');
         Route::get('/profile', [A\SettingController::class, 'profile'])->name('profile');
         Route::post('/profile', [A\SettingController::class, 'profileUpdate']);
-        Route::get('/lookup/{table}', [A\ResourceController::class, 'lookup'])->name('lookup');
 
         // ---------- Student / Parent portal
         Route::prefix('my')->name('portal.')->middleware('role:student,parent')->controller(C\Panel\PortalController::class)->group(function () {
@@ -96,6 +95,7 @@ Route::prefix('school/{slug}')->middleware('tenant')->group(function () {
 
         // ---------- Staff panels (admin, accountant, librarian, receptionist, teacher)
         Route::middleware('role:admin,accountant,librarian,receptionist,teacher')->group(function () {
+            Route::get('/lookup/{table}', [A\ResourceController::class, 'lookup'])->name('lookup');
             // Generic CRUD engine
             Route::controller(A\ResourceController::class)->prefix('r/{resource}')->name('r.')->middleware('perm:resource')->group(function () {
                 Route::get('/', 'index')->name('index');

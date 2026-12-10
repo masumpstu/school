@@ -4,6 +4,8 @@ namespace App\Models;
 
 class FeePayment extends TenantModel
 {
+    protected $table = 'fee_payments';
+
     public function student() { return $this->belongsTo(Student::class); }
     public function branch() { return $this->belongsTo(Branch::class); }
     public function items() { return $this->hasMany(FeePaymentItem::class); }

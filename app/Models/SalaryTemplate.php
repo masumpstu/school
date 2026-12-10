@@ -4,6 +4,8 @@ namespace App\Models;
 
 class SalaryTemplate extends TenantModel
 {
+    protected $table = 'salary_templates';
+
     protected $casts = ['allowances' => 'array', 'deductions' => 'array'];
 
     public function computeTotals(): void
