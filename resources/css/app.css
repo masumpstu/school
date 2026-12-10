@@ -1,0 +1,77 @@
+/* Bundled fonts (only the font chosen in Settings → Font & Color is downloaded by the browser) */
+@import '@fontsource/hind-siliguri/bengali-400.css';
+@import '@fontsource/hind-siliguri/bengali-600.css';
+@import '@fontsource/hind-siliguri/latin-400.css';
+@import '@fontsource/hind-siliguri/latin-600.css';
+@import '@fontsource/noto-sans-bengali/bengali-400.css';
+@import '@fontsource/noto-sans-bengali/bengali-600.css';
+@import '@fontsource/noto-sans-bengali/latin-400.css';
+@import '@fontsource/noto-sans-bengali/latin-600.css';
+@import '@fontsource/baloo-da-2/bengali-400.css';
+@import '@fontsource/baloo-da-2/bengali-600.css';
+@import '@fontsource/baloo-da-2/latin-400.css';
+@import '@fontsource/baloo-da-2/latin-600.css';
+@import '@fontsource/tiro-bangla/bengali-400.css';
+@import '@fontsource/tiro-bangla/latin-400.css';
+@import '@fontsource/anek-bangla/bengali-400.css';
+@import '@fontsource/anek-bangla/bengali-600.css';
+@import '@fontsource/anek-bangla/latin-400.css';
+@import '@fontsource/anek-bangla/latin-600.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --c-primary: 37 99 235;
+    --c-secondary: 245 158 11;
+    --c-sidebar: 15 23 42;
+    --c-sidebar-text: 203 213 225;
+    --c-page: 241 245 249;
+    --font-body: 'Hind Siliguri';
+    --font-size: 15px;
+    --radius: 0.6rem;
+}
+
+html { font-size: var(--font-size); }
+body { @apply bg-page text-slate-800 antialiased; }
+[x-cloak] { display: none !important; }
+
+@layer components {
+    .card { @apply bg-white border border-slate-200/80 shadow-sm; border-radius: var(--radius); }
+    .card-h { @apply px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 flex-wrap; }
+    .card-b { @apply p-4; }
+    .btn { @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 whitespace-nowrap; border-radius: calc(var(--radius) * 0.8); }
+    .btn-sm { @apply px-2.5 py-1 text-xs; }
+    .btn-primary { @apply btn bg-primary text-white hover:bg-primary/90 focus:ring-primary/50; }
+    .btn-secondary { @apply btn bg-secondary text-white hover:bg-secondary/90 focus:ring-secondary/50; }
+    .btn-light { @apply btn bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 focus:ring-slate-300; }
+    .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-400; }
+    .btn-success { @apply btn bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-400; }
+    .input { @apply block w-full border-slate-300 text-sm shadow-sm focus:border-primary focus:ring-primary/40; border-radius: calc(var(--radius) * 0.8); }
+    .label { @apply block text-sm font-semibold text-slate-600 mb-1; }
+    .table { @apply w-full text-sm; }
+    .table th { @apply bg-slate-50 text-left font-semibold text-slate-600 px-3 py-2.5 border-b border-slate-200 whitespace-nowrap; }
+    .table td { @apply px-3 py-2 border-b border-slate-100 align-middle; }
+    .table tbody tr:hover { @apply bg-primary/5; }
+    .badge { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold; }
+    .badge-green { @apply badge bg-emerald-100 text-emerald-700; }
+    .badge-red { @apply badge bg-red-100 text-red-700; }
+    .badge-yellow { @apply badge bg-amber-100 text-amber-700; }
+    .badge-blue { @apply badge bg-blue-100 text-blue-700; }
+    .badge-gray { @apply badge bg-slate-100 text-slate-600; }
+    .stat { @apply card p-4 flex items-center gap-4; }
+    .nav-link { @apply flex items-center gap-2 px-3 py-1.5 rounded-md text-sm text-sidebartext/90 hover:bg-white/10 hover:text-white; }
+    .nav-link.active { @apply bg-primary text-white; }
+}
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: #fff !important; }
+    .card { box-shadow: none !important; border: 0 !important; }
+    @page { margin: 10mm; }
+}

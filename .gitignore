@@ -1,0 +1,12 @@
+/node_modules
+/public/hot
+/vendor
+.env
+.env.backup
+.phpunit.result.cache
+/storage/*.key
+/storage/installed
+/.idea
+/.vscode
+npm-debug.log
+/dist

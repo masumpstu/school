@@ -1,0 +1,8 @@
+# Root .htaccess for cPanel: when the whole project is uploaded into public_html,
+# every request is forwarded into the "public" folder. .env, vendor, storage etc. stay hidden.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(\.env|\.git|composer\.(json|lock)|artisan|storage|vendor|database|app|config|routes|resources|bootstrap|tests) - [F,L,NC]
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
